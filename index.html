@@ -970,10 +970,12 @@
             exerciseInterval: null,
             timerSeconds: 45 * 60,
             timerDuration: 45 * 60,
+            timerEndTime: null, // Время окончания таймера
             isTimerRunning: false,
             currentExerciseIndex: 0,
             currentRep: 1,
             exerciseSeconds: 0,
+            exerciseEndTime: null, // Время окончания упражнения
             isExercisePaused: false,
             sessionStartTime: null,
             settings: {
@@ -1038,6 +1040,41 @@
         };
 
         // ============================================
+        // TIMER STATE PERSISTENCE
+        // ============================================
+        function saveTimerState() {
+            if (appState.isTimerRunning && appState.timerEndTime) {
+                localStorage.setItem('neckCareTimerState', JSON.stringify({
+                    endTime: appState.timerEndTime,
+                    duration: appState.timerDuration
+                }));
+            } else {
+                localStorage.removeItem('neckCareTimerState');
+            }
+        }
+
+        function loadTimerState() {
+            const saved = localStorage.getItem('neckCareTimerState');
+            if (saved) {
+                const state = JSON.parse(saved);
+                const now = Date.now();
+                const remainingMs = state.endTime - now;
+
+                if (remainingMs > 0) {
+                    // Таймер всё ещё идёт
+                    appState.timerSeconds = Math.ceil(remainingMs / 1000);
+                    appState.timerDuration = state.duration;
+                    updateTimerDisplay();
+                    startTimer();
+                } else {
+                    // Таймер истёк, пока вкладка была закрыта
+                    localStorage.removeItem('neckCareTimerState');
+                    timerComplete();
+                }
+            }
+        }
+
+        // ============================================
         // INITIALIZATION
         // ============================================
         function init() {
@@ -1046,6 +1083,7 @@
             updateStatsDisplay();
             setupEventListeners();
             requestNotificationPermission();
+            loadTimerState(); // Восстанавливаем таймер если был активен
         }
 
         // ============================================
@@ -1243,19 +1281,29 @@
             timerElements.startBtn.style.display = 'none';
             timerElements.pauseBtn.style.display = 'inline-flex';
 
+            // Сохраняем время окончания таймера
+            appState.timerEndTime = Date.now() + (appState.timerSeconds * 1000);
+            saveTimerState(); // Сохраняем в localStorage
+
             appState.timerInterval = setInterval(() => {
-                appState.timerSeconds--;
+                // Вычисляем оставшееся время на основе текущего времени
+                const now = Date.now();
+                const remainingMs = appState.timerEndTime - now;
+                appState.timerSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
+
                 updateTimerDisplay();
 
                 if (appState.timerSeconds <= 0) {
                     timerComplete();
                 }
-            }, 1000);
+            }, 100); // Проверяем каждые 100ms для точности
         }
 
         function pauseTimer() {
             appState.isTimerRunning = false;
             clearInterval(appState.timerInterval);
+            appState.timerEndTime = null; // Сбрасываем время окончания
+            saveTimerState(); // Удаляем из localStorage
             timerElements.startBtn.style.display = 'inline-flex';
             timerElements.pauseBtn.style.display = 'none';
         }
@@ -1268,6 +1316,7 @@
 
         function timerComplete() {
             pauseTimer();
+            saveTimerState(); // Очищаем сохранённое состояние
             playBeep();
             showTimerCompleteNotification();
         }
