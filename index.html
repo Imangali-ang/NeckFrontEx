@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neck Care — Микро-паузы для здоровья шеи</title>
+    <style>
+        /* ============================================
+           ПЕРЕМЕННЫЕ И СБРОС СТИЛЕЙ
+        ============================================ */
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --accent: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-orange: #d29922;
+            --accent-red: #f85149;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --border-color: #30363d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============================================
+           HEADER
+        ============================================ */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .settings-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .settings-btn:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent);
+        }
+
+        /* ============================================
+           MAIN CONTAINER
+        ============================================ */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           TIMER SCREEN
+        ============================================ */
+        .timer-container {
+            text-align: center;
+        }
+
+        .timer-display {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .timer-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .timer-time {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 1rem;
+        }
+
+        .timer-progress {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .timer-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-green));
+            border-radius: 4px;
+            transition: width 1s linear;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #4a8cd8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           EXERCISE SCREEN
+        ============================================ */
+        .exercise-container {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid var(--border-color);
+        }
+
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .exercise-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .exercise-progress-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .exercise-animation {
+            width: 100%;
+            max-width: 300px;
+            height: 250px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .exercise-animation svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .rep-counter {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .rep-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .rep-total {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .exercise-timer {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .exercise-timer-value {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .exercise-timer-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .exercise-timer.pulse .exercise-timer-value {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); color: var(--accent-orange); }
+        }
+
+        .instructions-list {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .instructions-list ol {
+            list-style-position: inside;
+            color: var(--text-primary);
+        }
+
+        .instructions-list li {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .instructions-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box, .warning-box {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .tip-box {
+            background: rgba(88, 166, 255, 0.1);
+            border-left: 3px solid var(--accent);
+        }
+
+        .warning-box {
+            background: rgba(210, 153, 34, 0.1);
+            border-left: 3px solid var(--accent-orange);
+        }
+
+        .tip-icon, .warning-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .exercise-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-skip {
+            background: none;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-skip:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-orange);
+        }
+
+        /* ============================================
+           COMPLETION SCREEN
+        ============================================ */
+        .completion-container {
+            text-align: center;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            border: 2px solid var(--accent-green);
+        }
+
+        .completion-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .completion-title {
+            font-size: 2rem;
+            color: var(--accent-green);
+            margin-bottom: 2rem;
+        }
+
+        .completion-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           SETTINGS MODAL
+        ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .setting-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .setting-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .setting-description {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .interval-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .interval-btn {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .interval-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .interval-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--text-secondary);
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+            background-color: #000;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 600px) {
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .timer-time {
+                font-size: 3.5rem;
+            }
+
+            .exercise-timer-value {
+                font-size: 3rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .interval-options {
+                flex-direction: column;
+            }
+        }
+
+        /* ============================================
+           BREATHING CIRCLE ANIMATION
+        ============================================ */
+        .breathing-circle {
+            transition: all 4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .breathing-circle.inhale {
+            r: 80;
+            fill: rgba(88, 166, 255, 0.3);
+            transition: all 4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .breathing-circle.exhale {
+            r: 40;
+            fill: rgba(88, 166, 255, 0.1);
+            transition: all 6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <span>💆‍♂️</span>
+            <span>Neck Care</span>
+        </div>
+        <button class="settings-btn" id="settingsBtn">⚙️ Настройки</button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- TIMER SCREEN -->
+        <div class="screen active" id="timerScreen">
+            <div class="timer-container">
+                <div class="timer-display">
+                    <div class="timer-label">До следующей микро-паузы</div>
+                    <div class="timer-time" id="timerDisplay">45:00</div>
+                    <div class="timer-progress">
+                        <div class="timer-progress-bar" id="timerProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="startBtn">▶️ Старт</button>
+                    <button class="btn btn-secondary" id="pauseBtn" style="display: none;">⏸️ Пауза</button>
+                    <button class="btn btn-secondary" id="resetBtn">🔄 Сброс</button>
+                    <button class="btn btn-secondary" id="startExercisesManualBtn" style="background: var(--accent-green); color: #000;">🏋️ Упражнения сейчас</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayCount">0</div>
+                        <div class="stat-label">Сегодня</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="weekCount">0</div>
+                        <div class="stat-label">За неделю</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalCount">0</div>
+                        <div class="stat-label">Всего</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXERCISE SCREEN -->
+        <div class="screen" id="exerciseScreen">
+            <div class="exercise-container">
+                <div class="exercise-header">
+                    <h2 class="exercise-title" id="exerciseTitle">Упражнение</h2>
+                    <p class="exercise-subtitle" id="exerciseSubtitle">Название</p>
+                    <p class="exercise-progress-text" id="exerciseProgress">Упражнение 1 из 4</p>
+                </div>
+
+                <div class="exercise-animation" id="exerciseAnimation">
+                    <!-- SVG animations will be inserted here -->
+                </div>
+
+                <div class="rep-counter">
+                    <div class="rep-number">
+                        <span id="currentRep">1</span>
+                        <span class="rep-total">/ <span id="totalReps">10</span></span>
+                    </div>
+                </div>
+
+                <div class="exercise-timer">
+                    <div class="exercise-timer-value" id="exerciseTimerValue">3</div>
+                    <div class="exercise-timer-label" id="exerciseTimerLabel">Удерживайте</div>
+                </div>
+
+                <div class="instructions-list">
+                    <ol id="instructionsList">
+                        <!-- Instructions will be inserted here -->
+                    </ol>
+                </div>
+
+                <div class="tip-box" id="tipBox" style="display: none;">
+                    <span class="tip-icon">💡</span>
+                    <span id="tipText"></span>
+                </div>
+
+                <div class="warning-box" id="warningBox" style="display: none;">
+                    <span class="warning-icon">⚠️</span>
+                    <span id="warningText"></span>
+                </div>
+
+                <div class="exercise-controls">
+                    <button class="btn btn-secondary btn-skip" id="skipBtn">⏭️ Пропустить</button>
+                    <button class="btn btn-primary" id="pauseExerciseBtn">⏸️ Пауза</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPLETION SCREEN -->
+        <div class="screen" id="completionScreen">
+            <div class="completion-container">
+                <div class="completion-icon">✅</div>
+                <h2 class="completion-title">Микро-пауза завершена!</h2>
+
+                <div class="completion-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="sessionTime">3:42</div>
+                        <div class="stat-label">Время выполнения</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="completionTodayCount">5</div>
+                        <div class="stat-label">Упражнений сегодня</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="newTimerBtn" style="margin-top: 2rem;">
+                    🔄 Начать новый таймер
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Настройки</h2>
+                <button class="close-btn" id="closeModalBtn">✕</button>
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Интервал напоминания</label>
+                <p class="setting-description">Как часто показывать напоминание о паузе</p>
+                <div class="interval-options">
+                    <button class="interval-btn" data-interval="30">30 мин</button>
+                    <button class="interval-btn active" data-interval="45">45 мин</button>
+                    <button class="interval-btn" data-interval="60">60 мин</button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Звуковые уведомления</label>
+                <p class="setting-description">Воспроизводить звук при окончании таймера</p>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="soundToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label class="setting-label">Браузерные уведомления</label>
+                <p class="setting-description">Показывать системные уведомления</p>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="notificationToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // EXERCISES DATA
+        // ============================================
+        const exercises = [
+            {
+                id: 'chin-tucks',
+                name: 'Chin Tucks',
+                nameRu: 'Ретракция подбородка',
+                reps: 10,
+                holdTime: 3,
+                restTime: 2,
+                instructions: [
+                    'Сядьте прямо, смотрите вперёд',
+                    'Втяните подбородок назад ("двойной подбородок")',
+                    'НЕ наклоняйте голову вверх или вниз',
+                    'Удерживайте 3 секунды'
+                ],
+                tip: 'Представьте, что кто-то толкает ваш подбородок назад',
+                warning: null,
+                svgAnimation: 'chin-tuck'
+            },
+            {
+                id: 'scapular-retraction',
+                name: 'Scapular Retraction',
+                nameRu: 'Ретракция лопаток',
+                reps: 10,
+                holdTime: 5,
+                restTime: 2,
+                instructions: [
+                    'Сядьте прямо, руки расслаблены',
+                    'Сведите лопатки вместе и ВНИЗ',
+                    'НЕ поднимайте плечи к ушам!',
+                    'Удерживайте 5 секунд'
+                ],
+                tip: 'Представьте, что зажимаете карандаш между лопатками',
+                warning: null,
+                svgAnimation: 'scapular'
+            },
+            {
+                id: 'thoracic-extension',
+                name: 'Thoracic Extension',
+                nameRu: 'Разгибание грудного отдела',
+                reps: 5,
+                holdTime: 5,
+                restTime: 3,
+                instructions: [
+                    'Спинка кресла на уровне середины спины',
+                    'Руки за голову, локти широко',
+                    'На ВДОХЕ — прогнитесь назад через спинку',
+                    'Удерживайте 5 секунд',
+                    'На ВЫДОХЕ — вернитесь'
+                ],
+                tip: null,
+                warning: 'Прогиб в ГРУДНОМ отделе, НЕ в пояснице!',
+                svgAnimation: 'thoracic'
+            },
+            {
+                id: 'diaphragmatic-breathing',
+                name: 'Diaphragmatic Breathing',
+                nameRu: 'Диафрагмальное дыхание',
+                reps: 3,
+                holdTime: null,
+                breatheIn: 4,
+                breatheOut: 6,
+                restTime: 0,
+                instructions: [
+                    'Одна рука на животе, другая на груди',
+                    'ВДОХ через нос 4 сек — живот надувается',
+                    'Грудь почти не двигается!',
+                    'ВЫДОХ через рот 6 сек — живот сдувается'
+                ],
+                tip: 'Расширяйте ЛЕВУЮ сторону рёбер (коррекция сколиоза)',
+                warning: null,
+                svgAnimation: 'breathing'
+            }
+        ];
+
+        // ============================================
+        // SVG ANIMATIONS
+        // ============================================
+        const svgAnimations = {
+            'chin-tuck': `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Head profile -->
+                    <ellipse cx="100" cy="80" rx="40" ry="50" fill="#58a6ff" opacity="0.2"/>
+                    <circle cx="100" cy="80" r="35" fill="none" stroke="#58a6ff" stroke-width="2"/>
+                    <!-- Chin -->
+                    <g id="chinGroup">
+                        <ellipse cx="100" cy="115" rx="15" ry="10" fill="#58a6ff" opacity="0.6"/>
+                        <!-- Arrow -->
+                        <path d="M 120 115 L 140 115 L 135 110 M 140 115 L 135 120"
+                              stroke="#3fb950" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <!-- Neck -->
+                    <rect x="90" y="120" width="20" height="40" fill="#58a6ff" opacity="0.3" rx="5"/>
+                    <style>
+                        @keyframes chinMove {
+                            0%, 100% { transform: translateX(0); }
+                            50% { transform: translateX(-8px); }
+                        }
+                        #chinGroup { animation: chinMove 2s ease-in-out infinite; }
+                    </style>
+                </svg>
+            `,
+            'scapular': `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Spine -->
+                    <line x1="100" y1="40" x2="100" y2="180" stroke="#58a6ff" stroke-width="3"/>
+                    <!-- Left scapula -->
+                    <ellipse id="leftScapula" cx="70" cy="100" rx="20" ry="35"
+                             fill="#58a6ff" opacity="0.4" stroke="#58a6ff" stroke-width="2"/>
+                    <!-- Right scapula -->
+                    <ellipse id="rightScapula" cx="130" cy="100" rx="20" ry="35"
+                             fill="#58a6ff" opacity="0.4" stroke="#58a6ff" stroke-width="2"/>
+                    <!-- Arrows -->
+                    <path d="M 50 100 L 65 100 L 60 95 M 65 100 L 60 105"
+                          stroke="#3fb950" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M 150 100 L 135 100 L 140 95 M 135 100 L 140 105"
+                          stroke="#3fb950" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <style>
+                        @keyframes scapulaLeft {
+                            0%, 100% { cx: 70px; }
+                            50% { cx: 85px; }
+                        }
+                        @keyframes scapulaRight {
+                            0%, 100% { cx: 130px; }
+                            50% { cx: 115px; }
+                        }
+                        #leftScapula { animation: scapulaLeft 2s ease-in-out infinite; }
+                        #rightScapula { animation: scapulaRight 2s ease-in-out infinite; }
+                    </style>
+                </svg>
+            `,
+            'thoracic': `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Chair back -->
+                    <rect x="120" y="60" width="8" height="80" fill="#8b949e" opacity="0.5" rx="4"/>
+                    <!-- Person -->
+                    <g id="personGroup">
+                        <!-- Head -->
+                        <circle cx="90" cy="50" r="15" fill="#58a6ff" opacity="0.6"/>
+                        <!-- Arms behind head -->
+                        <path d="M 70 60 Q 75 45 90 45" stroke="#58a6ff" stroke-width="3"
+                              fill="none" stroke-linecap="round"/>
+                        <path d="M 110 60 Q 105 45 90 45" stroke="#58a6ff" stroke-width="3"
+                              fill="none" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <path id="bodyPath" d="M 90 65 Q 95 90 100 110" stroke="#58a6ff"
+                              stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <!-- Legs -->
+                        <line x1="100" y1="110" x2="95" y2="140" stroke="#58a6ff" stroke-width="3"/>
+                        <line x1="100" y1="110" x2="105" y2="140" stroke="#58a6ff" stroke-width="3"/>
+                    </g>
+                    <!-- Arrow -->
+                    <path d="M 110 80 Q 125 80 130 75" stroke="#3fb950" stroke-width="2"
+                          fill="none" stroke-linecap="round"/>
+                    <path d="M 130 75 L 125 72 M 130 75 L 128 80" stroke="#3fb950"
+                          stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <style>
+                        @keyframes thoracicExtend {
+                            0%, 100% { d: path("M 90 65 Q 95 90 100 110"); }
+                            50% { d: path("M 90 65 Q 105 85 110 105"); }
+                        }
+                        #bodyPath { animation: thoracicExtend 2.5s ease-in-out infinite; }
+                    </style>
+                </svg>
+            `,
+            'breathing': `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="breathGradient">
+                            <stop offset="0%" style="stop-color:#58a6ff;stop-opacity:0.4" />
+                            <stop offset="100%" style="stop-color:#58a6ff;stop-opacity:0.1" />
+                        </radialGradient>
+                    </defs>
+                    <circle id="breathingCircle" cx="100" cy="100" r="40"
+                            fill="url(#breathGradient)" stroke="#58a6ff" stroke-width="2"/>
+                    <text x="100" y="105" text-anchor="middle" fill="#e6edf3"
+                          font-size="16" font-weight="600" id="breathText">ВДОХ</text>
+                </svg>
+            `
+        };
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        let appState = {
+            currentScreen: 'timer',
+            timerInterval: null,
+            exerciseInterval: null,
+            timerSeconds: 45 * 60,
+            timerDuration: 45 * 60,
+            isTimerRunning: false,
+            currentExerciseIndex: 0,
+            currentRep: 1,
+            exerciseSeconds: 0,
+            isExercisePaused: false,
+            sessionStartTime: null,
+            settings: {
+                interval: 45,
+                soundEnabled: true,
+                notificationsEnabled: true
+            }
+        };
+
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const screens = {
+            timer: document.getElementById('timerScreen'),
+            exercise: document.getElementById('exerciseScreen'),
+            completion: document.getElementById('completionScreen')
+        };
+
+        const timerElements = {
+            display: document.getElementById('timerDisplay'),
+            progressBar: document.getElementById('timerProgressBar'),
+            startBtn: document.getElementById('startBtn'),
+            pauseBtn: document.getElementById('pauseBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            startExercisesManualBtn: document.getElementById('startExercisesManualBtn'),
+            todayCount: document.getElementById('todayCount'),
+            weekCount: document.getElementById('weekCount'),
+            totalCount: document.getElementById('totalCount')
+        };
+
+        const exerciseElements = {
+            title: document.getElementById('exerciseTitle'),
+            subtitle: document.getElementById('exerciseSubtitle'),
+            progress: document.getElementById('exerciseProgress'),
+            animation: document.getElementById('exerciseAnimation'),
+            currentRep: document.getElementById('currentRep'),
+            totalReps: document.getElementById('totalReps'),
+            timerValue: document.getElementById('exerciseTimerValue'),
+            timerLabel: document.getElementById('exerciseTimerLabel'),
+            instructionsList: document.getElementById('instructionsList'),
+            tipBox: document.getElementById('tipBox'),
+            tipText: document.getElementById('tipText'),
+            warningBox: document.getElementById('warningBox'),
+            warningText: document.getElementById('warningText'),
+            skipBtn: document.getElementById('skipBtn'),
+            pauseBtn: document.getElementById('pauseExerciseBtn')
+        };
+
+        const completionElements = {
+            sessionTime: document.getElementById('sessionTime'),
+            todayCount: document.getElementById('completionTodayCount'),
+            newTimerBtn: document.getElementById('newTimerBtn')
+        };
+
+        const settingsElements = {
+            modal: document.getElementById('settingsModal'),
+            btn: document.getElementById('settingsBtn'),
+            closeBtn: document.getElementById('closeModalBtn'),
+            intervalBtns: document.querySelectorAll('.interval-btn'),
+            soundToggle: document.getElementById('soundToggle'),
+            notificationToggle: document.getElementById('notificationToggle')
+        };
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        function init() {
+            loadSettings();
+            loadStats();
+            updateStatsDisplay();
+            setupEventListeners();
+            requestNotificationPermission();
+        }
+
+        // ============================================
+        // SETTINGS
+        // ============================================
+        function loadSettings() {
+            const saved = localStorage.getItem('neckCareSettings');
+            if (saved) {
+                appState.settings = { ...appState.settings, ...JSON.parse(saved) };
+            }
+
+            appState.timerDuration = appState.settings.interval * 60;
+            appState.timerSeconds = appState.timerDuration;
+
+            settingsElements.soundToggle.checked = appState.settings.soundEnabled;
+            settingsElements.notificationToggle.checked = appState.settings.notificationsEnabled;
+
+            settingsElements.intervalBtns.forEach(btn => {
+                if (parseInt(btn.dataset.interval) === appState.settings.interval) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            updateTimerDisplay();
+        }
+
+        function saveSettings() {
+            localStorage.setItem('neckCareSettings', JSON.stringify(appState.settings));
+        }
+
+        // ============================================
+        // STATS
+        // ============================================
+        function loadStats() {
+            const stats = localStorage.getItem('neckCareStats');
+            if (stats) {
+                return JSON.parse(stats);
+            }
+            return {
+                total: 0,
+                lastDate: null,
+                today: 0,
+                week: []
+            };
+        }
+
+        function saveStats(stats) {
+            localStorage.setItem('neckCareStats', JSON.stringify(stats));
+        }
+
+        function incrementStats() {
+            const stats = loadStats();
+            const today = new Date().toDateString();
+
+            stats.total++;
+
+            if (stats.lastDate !== today) {
+                stats.today = 1;
+                stats.lastDate = today;
+            } else {
+                stats.today++;
+            }
+
+            const weekDay = new Date().getDay();
+            if (!stats.week[weekDay]) {
+                stats.week[weekDay] = 0;
+            }
+            stats.week[weekDay]++;
+
+            saveStats(stats);
+            updateStatsDisplay();
+        }
+
+        function updateStatsDisplay() {
+            const stats = loadStats();
+            const today = new Date().toDateString();
+
+            if (stats.lastDate !== today) {
+                stats.today = 0;
+            }
+
+            const weekTotal = (stats.week || []).reduce((sum, val) => sum + (val || 0), 0);
+
+            timerElements.todayCount.textContent = stats.today;
+            timerElements.weekCount.textContent = weekTotal;
+            timerElements.totalCount.textContent = stats.total;
+        }
+
+        // ============================================
+        // NOTIFICATION
+        // ============================================
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        }
+
+        function showNotification() {
+            if (!appState.settings.notificationsEnabled) return;
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Neck Care — Время микро-паузы!', {
+                    body: 'Пора размять шею и спину. Выполните 4 простых упражнения.',
+                    icon: '💆‍♂️',
+                    badge: '💆‍♂️',
+                    tag: 'neck-care-reminder'
+                });
+            }
+        }
+
+        // ============================================
+        // SOUND
+        // ============================================
+        function playBeep() {
+            if (!appState.settings.soundEnabled) return;
+
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            // Приятная мелодия из 4 нот (до-ми-соль-до)
+            const notes = [
+                { freq: 523.25, time: 0 },     // C5
+                { freq: 659.25, time: 0.15 },  // E5
+                { freq: 783.99, time: 0.3 },   // G5
+                { freq: 1046.50, time: 0.45 }  // C6
+            ];
+
+            notes.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+
+                const startTime = audioContext.currentTime + note.time;
+                gainNode.gain.setValueAtTime(0, startTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, startTime + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + 0.4);
+
+                oscillator.start(startTime);
+                oscillator.stop(startTime + 0.4);
+            });
+        }
+
+        function playStartRepBeep() {
+            if (!appState.settings.soundEnabled) return;
+
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.value = 600;
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.15);
+        }
+
+        // ============================================
+        // SCREEN NAVIGATION
+        // ============================================
+        function showScreen(screenName) {
+            Object.values(screens).forEach(screen => screen.classList.remove('active'));
+            screens[screenName].classList.add('active');
+            appState.currentScreen = screenName;
+        }
+
+        // ============================================
+        // TIMER FUNCTIONS
+        // ============================================
+        function updateTimerDisplay() {
+            const minutes = Math.floor(appState.timerSeconds / 60);
+            const seconds = appState.timerSeconds % 60;
+            timerElements.display.textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            const progress = ((appState.timerDuration - appState.timerSeconds) / appState.timerDuration) * 100;
+            timerElements.progressBar.style.width = `${progress}%`;
+        }
+
+        function startTimer() {
+            if (appState.isTimerRunning) return;
+
+            appState.isTimerRunning = true;
+            timerElements.startBtn.style.display = 'none';
+            timerElements.pauseBtn.style.display = 'inline-flex';
+
+            appState.timerInterval = setInterval(() => {
+                appState.timerSeconds--;
+                updateTimerDisplay();
+
+                if (appState.timerSeconds <= 0) {
+                    timerComplete();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            appState.isTimerRunning = false;
+            clearInterval(appState.timerInterval);
+            timerElements.startBtn.style.display = 'inline-flex';
+            timerElements.pauseBtn.style.display = 'none';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            appState.timerSeconds = appState.timerDuration;
+            updateTimerDisplay();
+        }
+
+        function timerComplete() {
+            pauseTimer();
+            playBeep();
+            showTimerCompleteNotification();
+        }
+
+        function showTimerCompleteNotification() {
+            // Показываем диалоговое окно вместо автоматического старта
+            const confirmed = confirm('⏰ Время микро-паузы!\n\nПора размять шею и спину.\nВыполните 4 простых упражнения (~4 минуты).\n\nНачать упражнения?');
+
+            if (confirmed) {
+                startExercises();
+            } else {
+                // Если пользователь отказался, сбрасываем таймер
+                resetTimer();
+            }
+        }
+
+        // ============================================
+        // EXERCISE FUNCTIONS
+        // ============================================
+        function startExercises() {
+            appState.currentExerciseIndex = 0;
+            appState.sessionStartTime = Date.now();
+            showScreen('exercise');
+            loadExercise(0);
+        }
+
+        function loadExercise(index) {
+            if (index >= exercises.length) {
+                completeSession();
+                return;
+            }
+
+            const exercise = exercises[index];
+            appState.currentExerciseIndex = index;
+            appState.currentRep = 1;
+
+            exerciseElements.title.textContent = `🎯 ${exercise.name.toUpperCase()}`;
+            exerciseElements.subtitle.textContent = exercise.nameRu;
+            exerciseElements.progress.textContent = `Упражнение ${index + 1} из ${exercises.length}`;
+
+            exerciseElements.animation.innerHTML = svgAnimations[exercise.svgAnimation];
+
+            exerciseElements.currentRep.textContent = '1';
+            exerciseElements.totalReps.textContent = exercise.reps;
+
+            exerciseElements.instructionsList.innerHTML = exercise.instructions
+                .map(instr => `<li>${instr}</li>`)
+                .join('');
+
+            if (exercise.tip) {
+                exerciseElements.tipBox.style.display = 'flex';
+                exerciseElements.tipText.textContent = exercise.tip;
+            } else {
+                exerciseElements.tipBox.style.display = 'none';
+            }
+
+            if (exercise.warning) {
+                exerciseElements.warningBox.style.display = 'flex';
+                exerciseElements.warningText.textContent = exercise.warning;
+            } else {
+                exerciseElements.warningBox.style.display = 'none';
+            }
+
+            startExerciseRep();
+        }
+
+        function startExerciseRep() {
+            const exercise = exercises[appState.currentExerciseIndex];
+
+            if (exercise.id === 'diaphragmatic-breathing') {
+                startBreathingCycle();
+            } else {
+                startHoldTimer(exercise.holdTime);
+            }
+        }
+
+        function startHoldTimer(duration) {
+            const exercise = exercises[appState.currentExerciseIndex];
+            const timerEl = document.querySelector('.exercise-timer');
+            timerEl.classList.remove('pulse');
+
+            // Играем звук начала повтора
+            playStartRepBeep();
+
+            // Устанавливаем начальное значение
+            appState.exerciseSeconds = duration;
+            exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+            exerciseElements.timerLabel.textContent = 'Удерживайте';
+
+            // Запускаем таймер с задержкой, чтобы первая секунда отображалась полностью
+            appState.exerciseInterval = setInterval(() => {
+                appState.exerciseSeconds--;
+                exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+
+                if (appState.exerciseSeconds <= 3 && appState.exerciseSeconds > 0) {
+                    timerEl.classList.add('pulse');
+                }
+
+                if (appState.exerciseSeconds <= 0) {
+                    clearInterval(appState.exerciseInterval);
+                    timerEl.classList.remove('pulse');
+
+                    if (appState.currentRep < exercise.reps) {
+                        startRestTimer(exercise.restTime);
+                    } else {
+                        setTimeout(() => {
+                            loadExercise(appState.currentExerciseIndex + 1);
+                        }, 500);
+                    }
+                }
+            }, 1000);
+        }
+
+        function startRestTimer(duration) {
+            const exercise = exercises[appState.currentExerciseIndex];
+
+            // Устанавливаем начальное значение
+            appState.exerciseSeconds = duration;
+            exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+            exerciseElements.timerLabel.textContent = 'Отдых';
+
+            appState.exerciseInterval = setInterval(() => {
+                appState.exerciseSeconds--;
+                exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+
+                if (appState.exerciseSeconds <= 0) {
+                    clearInterval(appState.exerciseInterval);
+                    appState.currentRep++;
+                    exerciseElements.currentRep.textContent = appState.currentRep;
+                    startExerciseRep();
+                }
+            }, 1000);
+        }
+
+        function startBreathingCycle() {
+            const exercise = exercises[appState.currentExerciseIndex];
+            const circle = document.getElementById('breathingCircle');
+            const breathText = document.getElementById('breathText');
+
+            // Играем звук начала цикла
+            playStartRepBeep();
+
+            exerciseElements.timerLabel.textContent = 'Дыхательный цикл';
+
+            let phase = 'inhale';
+            appState.exerciseSeconds = exercise.breatheIn;
+            exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+
+            if (circle) {
+                circle.classList.remove('exhale');
+                circle.classList.add('inhale');
+                breathText.textContent = 'ВДОХ';
+            }
+
+            appState.exerciseInterval = setInterval(() => {
+                appState.exerciseSeconds--;
+                exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+
+                if (appState.exerciseSeconds <= 0) {
+                    if (phase === 'inhale') {
+                        phase = 'exhale';
+                        appState.exerciseSeconds = exercise.breatheOut;
+                        exerciseElements.timerValue.textContent = appState.exerciseSeconds;
+
+                        if (circle) {
+                            circle.classList.remove('inhale');
+                            circle.classList.add('exhale');
+                            breathText.textContent = 'ВЫДОХ';
+                        }
+                    } else {
+                        clearInterval(appState.exerciseInterval);
+
+                        if (appState.currentRep < exercise.reps) {
+                            appState.currentRep++;
+                            exerciseElements.currentRep.textContent = appState.currentRep;
+                            setTimeout(() => startBreathingCycle(), 500);
+                        } else {
+                            setTimeout(() => {
+                                loadExercise(appState.currentExerciseIndex + 1);
+                            }, 500);
+                        }
+                    }
+                }
+            }, 1000);
+        }
+
+        function skipExercise() {
+            clearInterval(appState.exerciseInterval);
+            loadExercise(appState.currentExerciseIndex + 1);
+        }
+
+        function pauseExercise() {
+            if (appState.isExercisePaused) {
+                startExerciseRep();
+                exerciseElements.pauseBtn.textContent = '⏸️ Пауза';
+                appState.isExercisePaused = false;
+            } else {
+                clearInterval(appState.exerciseInterval);
+                exerciseElements.pauseBtn.textContent = '▶️ Продолжить';
+                appState.isExercisePaused = true;
+            }
+        }
+
+        // ============================================
+        // COMPLETION
+        // ============================================
+        function completeSession() {
+            clearInterval(appState.exerciseInterval);
+
+            const sessionDuration = Math.floor((Date.now() - appState.sessionStartTime) / 1000);
+            const minutes = Math.floor(sessionDuration / 60);
+            const seconds = sessionDuration % 60;
+
+            completionElements.sessionTime.textContent =
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            incrementStats();
+
+            const stats = loadStats();
+            completionElements.todayCount.textContent = stats.today;
+
+            showScreen('completion');
+        }
+
+        function startNewTimer() {
+            resetTimer();
+            showScreen('timer');
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        function setupEventListeners() {
+            // Timer controls
+            timerElements.startBtn.addEventListener('click', startTimer);
+            timerElements.pauseBtn.addEventListener('click', pauseTimer);
+            timerElements.resetBtn.addEventListener('click', resetTimer);
+            timerElements.startExercisesManualBtn.addEventListener('click', () => {
+                pauseTimer();
+                startExercises();
+            });
+
+            // Exercise controls
+            exerciseElements.skipBtn.addEventListener('click', skipExercise);
+            exerciseElements.pauseBtn.addEventListener('click', pauseExercise);
+
+            // Completion
+            completionElements.newTimerBtn.addEventListener('click', startNewTimer);
+
+            // Settings modal
+            settingsElements.btn.addEventListener('click', () => {
+                settingsElements.modal.classList.add('active');
+            });
+
+            settingsElements.closeBtn.addEventListener('click', () => {
+                settingsElements.modal.classList.remove('active');
+            });
+
+            settingsElements.modal.addEventListener('click', (e) => {
+                if (e.target === settingsElements.modal) {
+                    settingsElements.modal.classList.remove('active');
+                }
+            });
+
+            // Interval buttons
+            settingsElements.intervalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const interval = parseInt(btn.dataset.interval);
+                    appState.settings.interval = interval;
+                    appState.timerDuration = interval * 60;
+
+                    if (!appState.isTimerRunning) {
+                        appState.timerSeconds = appState.timerDuration;
+                        updateTimerDisplay();
+                    }
+
+                    settingsElements.intervalBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    saveSettings();
+                });
+            });
+
+            // Toggle switches
+            settingsElements.soundToggle.addEventListener('change', (e) => {
+                appState.settings.soundEnabled = e.target.checked;
+                saveSettings();
+            });
+
+            settingsElements.notificationToggle.addEventListener('change', (e) => {
+                appState.settings.notificationsEnabled = e.target.checked;
+                saveSettings();
+
+                if (e.target.checked) {
+                    requestNotificationPermission();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (appState.currentScreen === 'timer') {
+                    if (e.code === 'Space') {
+                        e.preventDefault();
+                        if (appState.isTimerRunning) {
+                            pauseTimer();
+                        } else {
+                            startTimer();
+                        }
+                    }
+                } else if (appState.currentScreen === 'exercise') {
+                    if (e.code === 'Enter') {
+                        e.preventDefault();
+                        skipExercise();
+                    } else if (e.code === 'Space') {
+                        e.preventDefault();
+                        pauseExercise();
+                    }
+                }
+
+                if (e.code === 'Escape' && settingsElements.modal.classList.contains('active')) {
+                    settingsElements.modal.classList.remove('active');
+                }
+            });
+        }
+
+        // ============================================
+        // START APPLICATION
+        // ============================================
+        init();
+    </script>
+</body>
+</html>
